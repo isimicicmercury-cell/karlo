@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}ATS Local{% endblock %}</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f6f7f9; }
+    .app-shell { max-width: 1100px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .badge-stage { font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white border-bottom">
+  <div class="container-fluid app-shell">
+    <a class="navbar-brand fw-semibold" href="{% url 'dashboard' %}">ATS Local</a>
+
+    <div class="d-flex gap-2">
+      {% if user.is_authenticated %}
+        <a class="btn btn-outline-secondary btn-sm" href="{% url 'clients_list' %}">Clients</a>
+        <a class="btn btn-outline-secondary btn-sm" href="{% url 'candidates_list' %}">Candidates</a>
+        <a class="btn btn-outline-secondary btn-sm" href="{% url 'csv_import' %}">CSV Import</a>
+
+        <form method="post" action="{% url 'logout' %}" class="ms-2">
+          {% csrf_token %}
+          <button class="btn btn-outline-danger btn-sm" type="submit">Logout</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<main class="container app-shell py-4">
+  {% block content %}{% endblock %}
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Add Candidate | ATS Local{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+  <h1 class="h3 mb-0">Add candidate</h1>
+
+  <div class="d-flex gap-2">
+    {% if show_advanced %}
+      <a class="btn btn-outline-secondary" href="{% url 'candidate_create' %}">Quick mode</a>
+    {% else %}
+      <a class="btn btn-outline-secondary" href="{% url 'candidate_create' %}?advanced=1">Advanced mode</a>
+    {% endif %}
+    <a class="btn btn-outline-secondary" href="{% url 'candidates_list' %}">Back</a>
+  </div>
+</div>
+
+<form method="post">
+  {% csrf_token %}
+  <input type="hidden" name="advanced" value="{% if show_advanced %}1{% else %}0{% endif %}">
+
+  {% if form.non_field_errors %}
+    <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+  {% endif %}
+
+  {% if not show_advanced %}
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="text-muted small mb-3">
+          Quick mode shows the minimum fields. Use <strong>Advanced mode</strong> to fill the full dossier.
+        </div>
+
+        <div class="row g-3">
+          {% for field in form %}
+            <div class="col-md-6">
+              <label class="form-label">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}
+                <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="mt-3 d-flex gap-2">
+          <button class="btn btn-primary" type="submit">Create</button>
+          <a class="btn btn-outline-secondary" href="{% url 'candidates_list' %}">Cancel</a>
+        </div>
+
+        <div class="text-muted small mt-3">
+          Phone format: <span class="mono">+CCC-AREA-NUMBER</span> (example: <span class="mono">+385-91-1234567</span>)
+        </div>
+      </div>
+    </div>
+
+  {% else %}
+    <div class="alert alert-info py-2">
+      <strong>Advanced mode:</strong> all optional fields are available, grouped by topic.
+    </div>
+
+    {% for group in render_groups %}
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+          <h2 class="h6 text-muted mb-3">{{ group.section }}</h2>
+
+          <div class="row g-3">
+            {% for item in group.items %}
+              <div class="{% if item.full_width %}col-12{% else %}col-md-6{% endif %}">
+                <label class="form-label">{{ item.label }}</label>
+                {{ item.field }}
+                {% if item.field.errors %}
+                  <div class="text-danger small mt-1">{{ item.field.errors|striptags }}</div>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary" type="submit">Create</button>
+      <a class="btn btn-outline-secondary" href="{% url 'candidates_list' %}">Cancel</a>
+    </div>
+
+    <div class="text-muted small mt-3">
+      Phone format: <span class="mono">+CCC-AREA-NUMBER</span> (example: <span class="mono">+385-91-1234567</span>)
+    </div>
+  {% endif %}
+</form>
+
+<script>
+  // Bootstrap styling for Django widgets
+  document.querySelectorAll("input, select, textarea").forEach(el => {
+    if (!el.classList.contains("form-check-input")) el.classList.add("form-control");
+  });
+</script>
+{% endblock %}

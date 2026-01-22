@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Candidates | ATS Local{% endblock %}
+{% block content %}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+  <h1 class="h3 mb-0">Candidates</h1>
+
+  <div class="d-flex flex-wrap gap-2 align-items-center">
+    <a class="btn btn-primary" href="{% url 'candidate_create' %}">Add candidate</a>
+
+    <form method="get" class="d-flex gap-2">
+      <input class="form-control" name="q" value="{{ q }}" placeholder="Search name / ID / email / phone" />
+      <button class="btn btn-outline-secondary" type="submit">Search</button>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-striped mb-0 align-middle">
+      <thead>
+        <tr>
+          <th>Candidate</th>
+          <th class="mono">candidate_id</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th class="text-end">Placements</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for c in candidates %}
+        <tr>
+          <td>
+            <a href="{% url 'candidate_detail' c.candidate_id %}">{{ c.full_name }}</a>
+          </td>
+          <td class="mono">{{ c.candidate_id }}</td>
+          <td>{{ c.email|default:"—" }}</td>
+          <td>{{ c.phone|default:"—" }}</td>
+          <td class="text-end">{{ c.placements_count }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="text-muted p-4">No candidates found.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

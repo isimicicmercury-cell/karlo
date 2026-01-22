@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | ATS Local{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Dashboard</h1>
+
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="card shadow-sm"><div class="card-body">
+      <div class="text-muted">Total clients</div>
+      <div class="display-6">{{ total_clients }}</div>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm"><div class="card-body">
+      <div class="text-muted">Total candidates</div>
+      <div class="display-6">{{ total_candidates }}</div>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm"><div class="card-body">
+      <div class="text-muted">Active placements</div>
+      <div class="display-6">{{ active_placements }}</div>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm"><div class="card-body">
+      <div class="text-muted">Ready to Work</div>
+      <div class="display-6">{{ ready_to_work }}</div>
+    </div></div>
+  </div>
+</div>
+
+<div class="mt-4 d-flex gap-2">
+  <a class="btn btn-primary" href="{% url 'clients_list' %}">View clients</a>
+  <a class="btn btn-outline-primary" href="{% url 'candidates_list' %}">View candidates</a>
+  <a class="btn btn-outline-secondary" href="{% url 'csv_import' %}">CSV import</a>
+</div>
+{% endblock %}

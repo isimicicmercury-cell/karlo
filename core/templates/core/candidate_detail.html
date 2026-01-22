@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Candidate {{ candidate.candidate_id }} | ATS Local{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">{{ candidate.full_name }}</h1>
+    <div class="text-muted">
+      <span class="mono">{{ candidate.candidate_id }}</span>
+      {% if candidate.email %} · {{ candidate.email }}{% endif %}
+      {% if candidate.phone %} · {{ candidate.phone }}{% endif %}
+    </div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="{% url 'candidates_list' %}">Back to list</a>
+  </div>
+</div>
+
+<form method="post">
+  {% csrf_token %}
+
+  {% if form.non_field_errors %}
+    <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+  {% endif %}
+
+  {% for group in render_groups %}
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <h2 class="h6 text-muted mb-3">{{ group.section }}</h2>
+
+        <div class="row g-3">
+          {% for item in group.items %}
+            <div class="{% if item.full_width %}col-12{% else %}col-md-6{% endif %}">
+              <label class="form-label">{{ item.label }}</label>
+              {{ item.field }}
+              {% if item.field.errors %}
+                <div class="text-danger small mt-1">{{ item.field.errors|striptags }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary" type="submit">Save changes</button>
+    <a class="btn btn-outline-secondary" href="{% url 'candidates_list' %}">Cancel</a>
+  </div>
+
+  <div class="text-muted small mt-3">
+    Phone format: <span class="mono">+CCC-AREA-NUMBER</span> (example: <span class="mono">+385-91-1234567</span>)
+  </div>
+</form>
+
+<script>
+  // Bootstrap styling for Django widgets
+  document.querySelectorAll("input, select, textarea").forEach(el => {
+    if (!el.classList.contains("form-check-input")) el.classList.add("form-control");
+  });
+</script>
+{% endblock %}

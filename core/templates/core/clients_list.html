@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Clients | ATS Local{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h3 mb-0">Clients</h1>
+  <form method="get" class="d-flex gap-2">
+    <input class="form-control" name="q" value="{{ q }}" placeholder="Search name / client_id / email" />
+    <button class="btn btn-outline-secondary" type="submit">Search</button>
+  </form>
+</div>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-striped mb-0 align-middle">
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th class="mono">client_id</th>
+          <th>Email</th>
+          <th class="text-end">Placements</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for c in clients %}
+        <tr>
+          <td><a href="{% url 'client_detail' c.client_id %}">{{ c.name }}</a></td>
+          <td class="mono">{{ c.client_id }}</td>
+          <td>{{ c.contact_email|default:"—" }}</td>
+          <td class="text-end">{{ c.placements_count }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="text-muted p-4">No clients found.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

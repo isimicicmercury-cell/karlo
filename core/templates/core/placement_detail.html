@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Placement {{ placement.placement_id }} | ATS Local{% endblock %}
+{% block content %}
+<div class="d-flex align-items-start justify-content-between mb-3">
+  <div>
+    <h1 class="h3 mb-1">Placement <span class="mono">{{ placement.placement_id }}</span></h1>
+    <div class="text-muted">
+      Client: <a href="{% url 'client_detail' placement.client.client_id %}">{{ placement.client.name }}</a>
+      · Candidate: {{ placement.candidate.full_name }} <span class="mono">({{ placement.candidate.candidate_id }})</span>
+      {% if placement.job %} · Job: {{ placement.job.title }}{% endif %}
+    </div>
+  </div>
+  <div class="text-end">
+    <div class="text-muted small">Current stage</div>
+    <span class="badge text-bg-primary badge-stage">{{ placement.get_current_stage_display }}</span>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h6 text-muted">Overview</h2>
+        <dl class="row mb-0">
+          <dt class="col-5">Start</dt><dd class="col-7">{{ placement.start_date|default:"—" }}</dd>
+          <dt class="col-5">End</dt><dd class="col-7">{{ placement.end_date|default:"—" }}</dd>
+          <dt class="col-5">Hourly rate</dt><dd class="col-7">{{ placement.hourly_rate|default:"—" }}</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h6 text-muted mb-3">Stage history (audit)</h2>
+
+        <div class="list-group">
+          {% for h in history %}
+            <div class="list-group-item">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <span class="badge text-bg-secondary">{{ h.get_old_stage_display }}</span>
+                  →
+                  <span class="badge text-bg-primary">{{ h.get_new_stage_display }}</span>
+                  {% if h.note %}
+                    <div class="text-muted small mt-1">{{ h.note }}</div>
+                  {% endif %}
+                </div>
+                <div class="text-muted small">{{ h.timestamp }}</div>
+              </div>
+            </div>
+          {% empty %}
+            <div class="text-muted">No stage history found.</div>
+          {% endfor %}
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

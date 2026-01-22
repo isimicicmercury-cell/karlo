@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Candidate Created | ATS Local{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h1 class="h4 mb-2">Candidate created</h1>
+    <p class="mb-3">
+      <strong>{{ candidate.full_name }}</strong>
+      <span class="text-muted mono">({{ candidate.candidate_id }})</span>
+    </p>
+
+    <div class="d-flex gap-2">
+      <a class="btn btn-primary" href="{% url 'candidate_detail' candidate.candidate_id %}">
+        Open candidate
+      </a>
+      <a class="btn btn-outline-secondary" href="{% url 'candidates_list' %}">
+        Back to list
+      </a>
+      <a class="btn btn-outline-secondary" href="{% url 'candidate_create' %}">
+        Add another
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ client.name }} | ATS Local{% endblock %}
+{% block content %}
+<div class="mb-3">
+  <h1 class="h3 mb-1">{{ client.name }}</h1>
+  <div class="text-muted">
+    <span class="mono">{{ client.client_id }}</span>
+    {% if client.contact_email %} · {{ client.contact_email }}{% endif %}
+  </div>
+</div>
+
+<ul class="nav nav-tabs" id="clientTabs" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button class="nav-link active" id="active-tab" data-bs-toggle="tab" data-bs-target="#active" type="button">
+      Active placements
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="past-tab" data-bs-toggle="tab" data-bs-target="#past" type="button">
+      Past placements
+    </button>
+  </li>
+</ul>
+
+<div class="tab-content">
+  <div class="tab-pane fade show active" id="active">
+    {% include "core/_placements_table.html" with placements=active_placements %}
+  </div>
+  <div class="tab-pane fade" id="past">
+    {% include "core/_placements_table.html" with placements=past_placements %}
+  </div>
+</div>
+{% endblock %}

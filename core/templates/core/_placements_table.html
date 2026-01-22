@@ -1,0 +1,32 @@
+<div class="card shadow-sm border-top-0 rounded-top-0">
+  <div class="table-responsive">
+    <table class="table table-striped mb-0 align-middle">
+      <thead>
+        <tr>
+          <th class="mono">Placement ID</th>
+          <th>Candidate</th>
+          <th>Job</th>
+          <th>Stage</th>
+          <th>Start</th>
+          <th>End</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for p in placements %}
+        <tr>
+          <td class="mono">
+            <a href="{% url 'placement_detail' p.placement_id %}">{{ p.placement_id }}</a>
+          </td>
+          <td>{{ p.candidate.full_name }} <span class="text-muted mono">({{ p.candidate.candidate_id }})</span></td>
+          <td>{{ p.job.title|default:"—" }}</td>
+          <td><span class="badge text-bg-primary badge-stage">{{ p.get_current_stage_display }}</span></td>
+          <td>{{ p.start_date|default:"—" }}</td>
+          <td>{{ p.end_date|default:"—" }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="text-muted p-4">No placements.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
